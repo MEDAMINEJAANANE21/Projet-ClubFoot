@@ -1,0 +1,18 @@
+# Démo en ligne sur Render (offre gratuite) : un seul conteneur, base H2 en mémoire.
+# Le service s'endort après 15 min sans visite ; le premier chargement prend alors 1 à 2 minutes.
+services:
+  - type: web
+    name: clubfoot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      # Mot de passe admin et clé JWT générés par Render : visibles dans l'onglet Environment du service
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true

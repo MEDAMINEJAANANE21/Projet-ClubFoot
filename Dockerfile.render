@@ -1,0 +1,37 @@
+# Image unique pour la démo en ligne (Render, offre gratuite = un seul conteneur) :
+# nginx sert le site Angular et relaie /api vers Spring Boot, dans le même conteneur.
+# Pour le développement et un déploiement classique, utiliser docker-compose.yml.
+
+# Étape 1 : compilation de l'application Angular
+FROM node:24-alpine AS frontend
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# Étape 2 : compilation de l'API
+FROM eclipse-temurin:25-jdk AS backend
+WORKDIR /app
+COPY backend/.mvn .mvn
+COPY backend/mvnw backend/pom.xml ./
+RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
+COPY backend/src src
+RUN ./mvnw -B -q package -DskipTests
+
+# Étape 3 : exécution
+FROM eclipse-temurin:25-jre
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends nginx gettext-base \
+    && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
+
+WORKDIR /app
+COPY --from=backend /app/target/clubfoot-api-*.jar app.jar
+COPY --from=frontend /app/dist/frontend/browser /usr/share/nginx/html
+COPY render/nginx.conf.template render/start.sh ./
+RUN chmod +x start.sh
+
+ENV SPRING_PROFILES_ACTIVE=demo \
+    JAVA_OPTS="-Xmx256m -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1"
+
+CMD ["/app/start.sh"]

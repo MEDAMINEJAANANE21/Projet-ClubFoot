@@ -1,0 +1,12 @@
+# Profil de démonstration en ligne (Render, offre gratuite) : base H2 en mémoire, aucune base externe.
+# Flyway recrée le schéma et les produits à chaque démarrage : la démo repart toujours d'un état propre.
+# Mêmes réglages H2 que les tests (src/test/resources/application-test.yml).
+spring:
+  datasource:
+    url: jdbc:h2:mem:clubfoot;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      # Le schéma vient de Flyway ; la validation Hibernate se fait contre PostgreSQL (docker compose).
+      ddl-auto: none
