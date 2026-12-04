@@ -4,6 +4,9 @@ Application web complète autour du **Wydad Athletic Club** de Casablanca : hist
 
 **Frontend Angular 22** · **API REST Spring Boot 4** · **PostgreSQL** · **Docker**
 
+> **Démo en ligne : [clubfoot.onrender.com](https://clubfoot.onrender.com)**
+> Hébergement gratuit : si le site est en veille, le premier chargement prend environ une minute.
+
 ![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1-6DB33F?logo=springboot&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
